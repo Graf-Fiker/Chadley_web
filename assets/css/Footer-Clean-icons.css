@@ -55,3 +55,8 @@
   border-radius: 50%;
 }
 
+.btn {
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+}
+

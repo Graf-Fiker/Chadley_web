@@ -11,72 +11,31 @@
 </head>
 
 <body class="bg-dark" style="height: 100%;width: 100%;--bs-dark: #000000;--bs-dark-rgb: 0,0,0;">
+    <div class="modal fade" role="dialog" tabindex="-1" id="modal-1" style="background: rgba(0,0,0,0.54);backdrop-filter: blur(8px) !important;-webkit-backdrop-filter: blur(15px) !important;">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header" style="background: rgb(35,30,22);backdrop-filter: blur(15px) !important;-webkit-backdrop-filter: blur(15px) !important;width: 798px;border-bottom-style: none;">
+                    <h4 class="modal-title" style="font-family: 'IBM Plex Mono', monospace;">Download Chadley</h4><button class="btn-close" type="button" aria-label="Close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="background: rgb(35,30,22);backdrop-filter: blur(15px) !important;-webkit-backdrop-filter: blur(15px) !important;">
+                    <p></p>
+                    <div class="container" style="background: var(--bs-body-bg);"><code>curl dsdsdfdsfdsfgdfdfsfdsfdsffgfdjfdjnfjknfdskjnfjkndfd</code></div>
+                    <div class="container"></div>
+                </div>
+                <div class="modal-footer" style="background: rgb(35,30,22);backdrop-filter: blur(15px) !important;-webkit-backdrop-filter: blur(15px) !important;"></div>
+            </div>
+        </div>
+    </div>
     <nav class="navbar navbar-expand-md py-3" style="/*background: var(--bs-navbar-disabled-color);*/">
         <div class="container"><a class="navbar-brand d-flex align-items-center" href="#"><span class="bs-icon-sm bs-icon-rounded bs-icon-primary d-flex justify-content-center align-items-center me-2 bs-icon" style="background: url(&quot;assets/img/chadley_Brand.png&quot;);background-size: contain;"></span><span style="font-family: 'IBM Plex Mono', monospace;font-weight: bold;">Chadley</span></a><button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-2"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="navcol-2">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"></li>
                     <li class="nav-item"></li>
-                </ul><a class="btn btn-primary ms-md-2" role="button" href="#">Download</a>
+                </ul><a class="btn ms-md-2" role="button" href="#" style="background: rgb(81,67,46);backdrop-filter: blur(5px) !important;-webkit-backdrop-filter: blur(5px) !important;font-family: 'IBM Plex Mono', monospace;" data-bs-target="#modal-1" data-bs-toggle="modal">Download</a>
             </div>
         </div>
-    </nav><canvas id="chadley-flair"></canvas>
-
-<style>
-  #chadley-flair {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-  }
-</style>
-
-<script>
-(function () {
-  var canvas = document.getElementById('chadley-flair');
-  var ctx = canvas.getContext('2d');
-  var w = 0, h = 0, raf, offset = 0;
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function resize() {
-    w = canvas.width  = canvas.offsetWidth;
-    h = canvas.height = canvas.offsetHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  function frame() {
-    raf = requestAnimationFrame(frame);
-    ctx.clearRect(0, 0, w, h);
-
-    // statische Scanlines alle 4px
-    ctx.fillStyle = 'rgba(255,255,255,0.03)';
-    for (var y = 0; y < h; y += 4) ctx.fillRect(0, y, w, 1);
-
-    // wandernder Beam
-    var beamY = (offset % (h + 200)) - 100;
-    var grad = ctx.createLinearGradient(0, beamY - 60, 0, beamY + 60);
-    grad.addColorStop(0, 'rgba(255,255,255,0)');
-    grad.addColorStop(0.5, 'rgba(255,255,255,0.05)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, beamY - 60, w, 120);
-
-    offset += 1.2;
-  }
-
-  if (reduced) {
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(255,255,255,0.03)';
-    for (var y2 = 0; y2 < h; y2 += 4) ctx.fillRect(0, y2, w, 1);
-  } else {
-    raf = requestAnimationFrame(frame);
-  }
-})();
-</script>
-
+    </nav>
     <section class="d-xxl-flex justify-content-xxl-center align-items-xxl-center py-4 py-xl-5" style="width: 100%;height: 80%;padding-top: 0px;margin-top: 0px;">
         <div class="container">
             <div class="text-center p-4 p-lg-5"><style>
@@ -93,7 +52,7 @@
   <path fill="currentColor" d="M0 0h8v1h-8z M9 0h2v1h-2z M16 0h2v1h-2z M19 0h7v1h-7z M27 0h8v1h-8z M37 0h2v1h-2z M45 0h8v1h-8z M54 0h2v1h-2z M62 0h2v1h-2z M0 1h2v1h-2z M9 1h2v1h-2z M16 1h2v1h-2z M19 1h1v1h-1z M25 1h1v1h-1z M27 1h2v1h-2z M35 1h1v1h-1z M37 1h2v1h-2z M45 1h2v1h-2z M54 1h2v1h-2z M62 1h2v1h-2z M0 2h2v1h-2z M9 2h2v1h-2z M17 2h1v1h-1z M19 2h1v1h-1z M25 2h1v1h-1z M27 2h2v1h-2z M34 2h2v1h-2z M37 2h2v1h-2z M45 2h2v1h-2z M54 2h10v1h-10z M0 3h2v1h-2z M9 3h9v1h-9z M19 3h7v1h-7z M27 3h2v1h-2z M34 3h2v1h-2z M37 3h2v1h-2z M45 3h7v1h-7z M59 3h1v1h-1z M0 4h2v1h-2z M9 4h2v1h-2z M17 4h1v1h-1z M19 4h1v1h-1z M25 4h1v1h-1z M27 4h2v1h-2z M34 4h2v1h-2z M37 4h2v1h-2z M45 4h2v1h-2z M58 4h2v1h-2z M0 5h2v1h-2z M9 5h2v1h-2z M16 5h2v1h-2z M19 5h1v1h-1z M24 5h2v1h-2z M27 5h2v1h-2z M34 5h2v1h-2z M37 5h2v1h-2z M45 5h2v1h-2z M58 5h2v1h-2z M0 6h2v1h-2z M9 6h2v1h-2z M16 6h2v1h-2z M19 6h1v1h-1z M25 6h1v1h-1z M27 6h2v1h-2z M35 6h1v1h-1z M37 6h2v1h-2z M45 6h2v1h-2z M58 6h2v1h-2z M0 7h8v1h-8z M9 7h2v1h-2z M16 7h2v1h-2z M19 7h1v1h-1z M25 7h1v1h-1z M27 7h8v1h-8z M37 7h7v1h-7z M45 7h8v1h-8z M58 7h2v1h-2z"/>
 </svg>
 
-                <div class="row d-xxl-flex align-items-center justify-content-xxl-center align-items-xxl-center" style="height: 36px;padding-right: 0px;padding-left: 0px;display: flex;transform: perspective(0px);padding-top: 9px;margin-top: 5px;font-family: 'IBM Plex Mono', monospace;"><style>
+                <div class="row d-xxl-flex align-items-center justify-content-xxl-center align-items-xxl-center" style="height: 36px;padding-right: 0px;padding-left: 0px;display: flex;transform: perspective(0px);padding-top: 9px;margin-top: 5px;font-family: 'IBM Plex Mono', monospace;font-size: 18px;"><style>
   chadley-prompt { display: block; }
   chadley-prompt[center] {
     display: block;
@@ -172,17 +131,17 @@
                 <div class="col">
                     <ul class="list-inline my-2">
                         <li class="list-inline-item me-4">
-                            <div class="bs-icon-circle bs-icon-primary bs-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-facebook">
+                            <div class="bs-icon-circle bs-icon-primary bs-icon" style="background: rgb(81,67,46);"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-facebook">
                                     <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path>
                                 </svg></div>
                         </li>
                         <li class="list-inline-item me-4">
-                            <div class="bs-icon-circle bs-icon-primary bs-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-twitter">
+                            <div class="bs-icon-circle bs-icon-primary bs-icon" style="background: rgb(81,67,46);"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-twitter">
                                     <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15"></path>
                                 </svg></div>
                         </li>
                         <li class="list-inline-item">
-                            <div class="bs-icon-circle bs-icon-primary bs-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-instagram">
+                            <div class="bs-icon-circle bs-icon-primary bs-icon" style="background: rgb(81,67,46);"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-instagram">
                                     <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path>
                                 </svg></div>
                         </li>
@@ -191,12 +150,160 @@
                 <div class="col">
                     <ul class="list-inline my-2">
                         <li class="list-inline-item"><a class="link-secondary" href="https://github.com/Graf-Fiker/chadley" style="font-family: 'IBM Plex Mono', monospace;">Github</a></li>
-                        <li class="list-inline-item" style="font-family: 'IBM Plex Mono', monospace;"><a class="link-secondary" href="#" style="font-family: 'IBM Plex Mono', monospace;">Terms of Use</a></li>
+                        <li class="list-inline-item" style="font-family: 'IBM Plex Mono', monospace;"></li>
                     </ul>
                 </div>
             </div>
         </div>
-    </footer>
+    </footer><style>
+  #silk-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+</style>
+
+<canvas id="silk-bg"></canvas>
+
+<script>
+(function () {
+  if (window.__fogBg) return;
+  window.__fogBg = true;
+
+  /* ---- THEME: textual-dark (Textual BUILTIN_THEMES) ---- */
+  var THEME = {
+    background: '#121212',   // DEFAULT_DARK_BACKGROUND (textual-dark setzt keins)
+    surface:    '#1e1e1e',   // DEFAULT_DARK_SURFACE
+    panel:      '#1c2a33',   // surface.blend(primary, 0.1) + boost
+    primary:    '#0178D4',
+    secondary:  '#004578',
+    accent:     '#ffa62b',
+    success:    '#4EBF71',
+    foreground: '#e0e0e0'
+  };
+
+  var canvas = document.getElementById('silk-bg');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, DPR = 1;
+  var layers = [];
+
+  function hexToRgb(hex) {
+    hex = hex.replace('#', '');
+    return [
+      parseInt(hex.substr(0, 2), 16),
+      parseInt(hex.substr(2, 2), 16),
+      parseInt(hex.substr(4, 2), 16)
+    ];
+  }
+  function lift(c, amount) {
+    return [
+      Math.min(255, c[0] + (255 - c[0]) * amount),
+      Math.min(255, c[1] + (255 - c[1]) * amount),
+      Math.min(255, c[2] + (255 - c[2]) * amount)
+    ];
+  }
+  function rgba(c, a) {
+    return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a.toFixed(3) + ')';
+  }
+
+  /* dunkle Theme-Farben fürs additive Blending leicht anheben */
+  var C_PRIMARY  = lift(hexToRgb(THEME.primary), 0.22);
+  var C_ACCENT   = lift(hexToRgb(THEME.accent), 0.08);
+  var C_SECOND   = lift(hexToRgb(THEME.secondary), 0.30);
+
+  function buildLayers() {
+    layers = [];
+    for (var i = 0; i < 5; i++) {
+      layers.push({
+        y: 0.18 + i * 0.16,
+        thick: 0.16 + Math.random() * 0.18,
+        amp: 0.04 + Math.random() * 0.07,
+        fx: 0.06 + Math.random() * 0.08,
+        ph: Math.random() * Math.PI * 2,
+        col: i % 3 === 0 ? C_ACCENT : (i % 3 === 1 ? C_PRIMARY : C_SECOND),
+        a: 0.05 + Math.random() * 0.06
+      });
+    }
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width  = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (reduced) draw(0);
+  }
+
+  function draw(time) {
+    var s = time / 1000;
+    ctx.clearRect(0, 0, W, H);
+
+    /* Grund = textual-dark background */
+    ctx.fillStyle = THEME.background;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (var i = 0; i < layers.length; i++) {
+      var L = layers[i];
+      var cy = H * (L.y + Math.sin(s * L.fx * 3 + L.ph) * L.amp);
+      var th = H * L.thick;
+
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+
+      var SEG = 40;
+      for (var k = 0; k <= SEG; k++) {
+        var nx = k / SEG;
+        var x = nx * W;
+        var yy = cy
+          + Math.sin(nx * 3.2 + s * L.fx * 5 + L.ph) * th * 0.35
+          + Math.sin(nx * 7.1 - s * L.fx * 3.2 + L.ph * 1.7) * th * 0.15
+          + Math.cos(nx * 1.4 + s * L.fx * 1.1) * th * 0.2;
+        ctx.lineTo(x, yy);
+      }
+
+      ctx.lineTo(W, H);
+      ctx.closePath();
+
+      var g = ctx.createLinearGradient(0, cy - th * 0.5, 0, cy + th * 1.2);
+      g.addColorStop(0,    rgba(L.col, 0));
+      g.addColorStop(0.45, rgba(L.col, L.a));
+      g.addColorStop(1,    rgba(L.col, 0));
+
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+
+    ctx.globalCompositeOperation = 'source-over';
+
+    var vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.30,
+                                     W / 2, H / 2, Math.max(W, H) * 0.82);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.60)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function loop(time) { draw(time); requestAnimationFrame(loop); }
+
+  buildLayers();
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (reduced) draw(0);
+  else requestAnimationFrame(loop);
+})();
+</script>
+
     <script src="assets/bootstrap/js/bootstrap.min.js"></script>
 </body>
 
